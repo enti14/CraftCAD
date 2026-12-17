@@ -1,23 +1,26 @@
 # CraftCAD
 
-An independent browser-based block CAD editor using Blockly, Three.js and JSCAD.
+Open-source block-based CAD editor, with Blockly, Three.js and JSCAD.
 
-## Run
-Serve the repository over HTTP (for example, python3 -m http.server 8000), or enable GitHub Pages from main / root in repository Settings → Pages. Internet access is required for CDN dependencies.
+## Launch
+Enable GitHub Pages under Settings → Pages → Deploy from a branch → main → / (root). Then open https://enti14.github.io/CraftCAD/. Alternatively serve the root folder using python3 -m http.server 8000. CDN dependencies require internet access.
 
-## Implemented in the prototype
-- 19 custom CAD blocks: primitives, transforms, extrusions, CSG, colors and repetition.
-- Numeric expressions, orbit camera, grid and automatic preview.
-- Versioned .craftcad JSON projects, local autosave, STL and OBJ exports.
-- GitHub Contents API project save/load with commit history.
+## Current implementation
+- 23 custom CAD blocks: 3D and 2D primitives, centering, transformations, CSG, linear extrusion with twist, rotational extrusion, axis-angle rotation, offset, stroke text.
+- Numeric arithmetic, trigonometry, constants, number tests, rounding, constraints, random numbers.
+- Logic, conditions, counting and repetition, variables, Blockly procedure definitions/calls.
+- Three.js perspective viewport, orbit, grid, wireframe, fit, example project.
+- STL, OBJ, GLB export, versioned .craftcad JSON import/export, local autosave.
+- GitHub Contents API save/load and commit history.
 
 ## Cloud
-Use a separate private project repository for nonpublic models. Use narrowly scoped authorization with Contents permissions for that repository only. The prototype keeps the token in memory, not local storage, and never commits it. No shared application credentials are included. Dependencies are externally loaded; review them before providing credentials.
+Use a separate private project repository for nonpublic models. The prototype uses narrowly scoped GitHub Contents permissions and keeps credentials only in memory. Do not share credentials. External dependencies should be reviewed before using the cloud feature. GitHub Pages does not itself supply login or a database.
 
-## Limitations
-Prototype, not full BlocksCAD parity. Variables, modules, conditional logic, text, XML import, OpenSCAD export, GLB and advanced operations are not yet implemented. Browser rendering and API behavior need integration testing. GitHub Pages must be enabled separately. The preview extrudes 2D shapes by 0.05 units for visibility.
+## Known limitations
+Not full BlocksCAD parity: legacy XML import, OpenSCAD export, rotate-extrude twist, additional advanced parameters, full font support and compatibility tests are outstanding. 2D geometry is displayed as a thin extrusion. Syntax checked only; browser, geometric and cloud integration testing still required. Hosting configuration requires repository admin access via the GitHub settings UI.
+
+## References
+https://www.blockscad3d.com/editor/docs/index.html
 
 ## License
-Original CraftCAD code is licensed under MIT; dependencies retain their respective licenses. No original BlocksCAD implementation code is bundled.
-
-Reference: https://www.blockscad3d.com/editor/docs/index.html
+MIT for original CraftCAD code, see LICENSE. Dependencies retain their respective licenses. No original BlocksCAD implementation code is bundled.
