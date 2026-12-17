@@ -24,3 +24,10 @@ https://www.blockscad3d.com/editor/docs/index.html
 
 ## License
 MIT for original CraftCAD code, see LICENSE. Dependencies retain their respective licenses. No original BlocksCAD implementation code is bundled.
+
+## Expanded block library
+75 custom CAD statement blocks and 15 custom numeric expression blocks, alongside standard Blockly math, logic, loops, variables and procedures.
+
+New geometry includes rounded cuboids, ellipsoids, cones, frustums, tubes, capsules, prisms, pyramids, hemispheres, washers, wedges, polyhedra, ellipses, rounded rectangles, polygons, triangles, trapezoids, stars, annuli, sectors, crosses, hearts and slots. New operations include axis-specific transforms, centering, grounding, resizing, shearing, expansion, 2D contours, chained hulls, symmetric difference, patterns and color controls. The toolbox uses the Zelos renderer and retains the light BlocksCAD-inspired layout.
+
+The expanded implementation has passed a JavaScript syntax check; individual geometry operations and browser behavior still require integration testing. Pattern sizes and execution counts are bounded to protect responsiveness.
